@@ -67,6 +67,10 @@ login() { local t; rm -f "$(jar "$1")"; t=$(tok "$1" auth/login.php)
 echo "== Accounts & CSRF"
 code=$(curl -s -o /dev/null -w '%{http_code}' -X POST -d "email=x@x.test&password=y" "$BASE/auth/login_action.php")
 check "POST without CSRF token is rejected ($code)" '[ "$code" = 403 ]'
+h=$(curl -s -H "Referer: ${BASE}/browse_events.php" "$BASE/event_detail.php?id=999999")
+check "error page follows the theme and goes back by a real link" '[[ "$h" == *data-theme* && "$h" == *"href=\"${BASE}/browse_events.php\""* && "$h" != *"javascript:"* ]]'
+h=$(curl -s -H "Referer: https://elsewhere.example/" "$BASE/event_detail.php?id=999999")
+check "error page never links back to another site" '[[ "$h" != *elsewhere.example* ]]'
 r=$(register a "QA Organiser" qa_a@example.test "$PW"); check "register organiser" '[[ "$r" == *auth/login.php ]]'
 r=$(register b '<script>alert(1)</script>Bob' qa_b@example.test "$PW"); check "register participant with HTML in name" '[[ "$r" == *auth/login.php ]]'
 r=$(register c "QA Weak" qa_weak@example.test short); check "weak password rejected" '[[ "$r" == *register.php ]]'

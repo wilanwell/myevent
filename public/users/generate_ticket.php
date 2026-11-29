@@ -32,6 +32,7 @@ $ts = strtotime($data['event_date']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <?php include ROOT_PATH . '/include/layout/theme_head.php'; ?>
     <title><?= t('Ticket: {name}', ['name' => $data['event_name']]) ?> | <?= e(APP_NAME) ?></title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Geist:wght@400..700&amp;display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">

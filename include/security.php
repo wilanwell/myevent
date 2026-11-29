@@ -348,25 +348,43 @@ function login_clear_failures(mysqli $conn, string $email): void
 /* Error page                                                          */
 /* ------------------------------------------------------------------ */
 
-/** Show a minimal, self-contained error page and stop. */
+/**
+ * Show a minimal, self-contained error page and stop.
+ * It uses the app's colours and follows the light/dark choice (stored theme, else the system setting).
+ */
 function render_error_page(string $title, string $message): void
 {
     if (!headers_sent()) {
         header('Content-Type: text/html; charset=utf-8');
     }
     $home = defined('BASE_URL') ? BASE_URL : '/';
+    // "Go back" is a real link to the previous page on this site (CSP blocks javascript: links).
+    $back = (string) ($_SERVER['HTTP_REFERER'] ?? '');
+    $host = (string) ($_SERVER['HTTP_HOST'] ?? '');
+    $refHost = (string) parse_url($back, PHP_URL_HOST) . (($p = parse_url($back, PHP_URL_PORT)) ? ':' . $p : '');
+    $sameSite = $back !== '' && $host !== '' && strcasecmp($refHost, $host) === 0
+        && in_array(parse_url($back, PHP_URL_SCHEME), ['http', 'https'], true)
+        && $back !== ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https' : 'http') . '://' . $host . ($_SERVER['REQUEST_URI'] ?? ''));
+    $nonce = defined('CSP_NONCE') ? ' nonce="' . e(CSP_NONCE) . '"' : '';
+    $light = '--paper:#f4f6fb;--surface:#fff;--ink:#10162f;--text:#4a5372;--line:#e3e7f0;--red:#d93a2f;--primary:#2b44e0;--on-primary:#fff;--ghost:#eef1ff;--ghost-text:#2b44e0';
+    $dark  = '--paper:#0b0f1e;--surface:#131a2e;--ink:#eef1fb;--text:#c9cfe2;--line:#253050;--red:#ff8e85;--primary:#4357ea;--on-primary:#fff;--ghost:#1c2350;--ghost-text:#b0b9ff';
     echo '<!DOCTYPE html><html lang="' . e(function_exists('html_lang') ? html_lang() : 'en') . '"><head><meta charset="UTF-8">'
-        . '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        . '<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">'
         . '<title>' . e($title) . ' | ' . e(defined('APP_NAME') ? APP_NAME : 'MyEvent') . '</title>'
-        . '<style>body{font-family:system-ui,sans-serif;background:#f1f5f9;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}'
-        . '.card{background:#fff;padding:40px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.08);max-width:440px;text-align:center;border-top:5px solid #ef4444}'
-        . 'h1{font-size:1.4rem;margin:0 0 12px;color:#0f172a}p{color:#475569;line-height:1.6}'
-        . 'a{display:inline-block;margin-top:16px;padding:10px 22px;background:#4f46e5;color:#fff;border-radius:6px;text-decoration:none}</style>'
-        . '</head><body><div class="card"><h1>' . e($title) . '</h1><p>' . e($message) . '</p>'
-        . '<a href="javascript:history.back()">' . e(__('Go back')) . '</a> <a href="' . e($home) . '">' . e(__('Home')) . '</a></div></body></html>';
+        . '<script' . $nonce . '>try{var t=localStorage.getItem("myevent-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>'
+        . '<style>:root{' . $light . ';color-scheme:light}:root[data-theme="dark"]{' . $dark . ';color-scheme:dark}'
+        . '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){' . $dark . ';color-scheme:dark}}'
+        . 'body{font-family:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--text);display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px;box-sizing:border-box}'
+        . '.card{background:var(--surface);padding:40px;border-radius:16px;border:1px solid var(--line);border-top:4px solid var(--red);max-width:440px;text-align:center;box-shadow:0 14px 36px -16px rgba(0,0,0,.35)}'
+        . 'h1{font-size:1.4rem;margin:0 0 12px;color:var(--ink)}p{line-height:1.6;margin:0}'
+        . '.actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:24px}'
+        . 'a{display:inline-block;padding:10px 22px;border-radius:10px;text-decoration:none;font-weight:600;background:var(--ghost);color:var(--ghost-text)}'
+        . 'a.primary{background:var(--primary);color:var(--on-primary)}a:focus-visible{outline:3px solid var(--ghost-text);outline-offset:2px}</style>'
+        . '</head><body><main class="card"><h1>' . e($title) . '</h1><p>' . e($message) . '</p><div class="actions">'
+        . ($sameSite ? '<a href="' . e($back) . '">' . e(__('Go back')) . '</a>' : '')
+        . '<a class="primary" href="' . e($home) . '">' . e(__('Home')) . '</a></div></main></body></html>';
     exit;
 }
-
 /* ------------------------------------------------------------------ */
 /* CSV export helpers                                                  */
 /* ------------------------------------------------------------------ */
