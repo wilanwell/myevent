@@ -22,12 +22,15 @@ and the demo data is restored every night.
   accessible HTML/CSS charts. Reports can be exported to CSV or printed to PDF.
 - **Email and in-app notifications:** a mail outbox queue with retries and SMTP support, plus event reminders.
   Messages are sent in each recipient's language.
-- **Bilingual interface:** English and Bahasa Melayu, covering 698 strings, dates and emails. A CI check fails
+- **Bilingual interface:** English and Bahasa Melayu, covering 728 strings, dates and emails. A CI check fails
   the build when a string is untranslated.
 - **Security:** CSRF protection on every POST, a strict Content-Security-Policy with nonces, hardened sessions,
   login throttling and safe image uploads. Only `public/` is served as the web root, and an audit log records
   admin actions.
-- **Tested:** 130 PHPUnit tests (unit and integration, against a throwaway database) and 107 end-to-end HTTP
+- **Accessible and responsive:** checked against WCAG 2.2 AA (axe-core reports no issues; keyboard focus, labels,
+  error messages and landmarks reviewed by hand). Tables turn into cards on phones, and there is a dark mode that
+  follows the system setting.
+- **Tested:** 132 PHPUnit tests (unit and integration, against a throwaway database) and 131 end-to-end HTTP
   checks, run by GitHub Actions on PHP 8.2 and 8.3.
 
 | Event page | Organiser: review and check-in |
@@ -35,6 +38,8 @@ and the demo data is restored every night.
 | ![Event page](docs/screenshots/event.png) | ![Participants](docs/screenshots/participants.png) |
 | **Reports** | **One-click demo sign-in** |
 | ![Reports](docs/screenshots/reports.png) | ![Demo sign-in](docs/screenshots/login.png) |
+| **Dark mode** | **On a phone** |
+| ![Reports in dark mode](docs/screenshots/dark.png) | ![Home, my registrations and a ticket on a phone](docs/screenshots/mobile.png) |
 
 Built with plain PHP 8 and MySQLi, with no framework, so the routing, security, mail queue, i18n and charts are
 all visible in the code. See [Project layout](#project-layout) for where everything lives.
@@ -193,8 +198,8 @@ Three layers, all run by CI (`.github/workflows/ci.yml`) on every push and pull 
 | Layer | What it covers | Needs |
 |---|---|---|
 | **Lint** `php tools/lint.php` | Every PHP file parses | PHP only |
-| **PHPUnit** `vendor/bin/phpunit` | 125 tests: escaping, CSRF, signed tickets, calendar files, email building, waitlist promotion, mail queue retries, notification preferences, reminders, login throttling, audit log, report figures and charts, translations and per-recipient email language | MySQL/MariaDB |
-| **End-to-end** `bash tests/e2e.sh` | 107 HTTP checks against the running app: web root isolation, demo mode off by default, CSRF, uploads, access control, approvals, check-in, password reset, sessions, brute force | Apache + MySQL |
+| **PHPUnit** `vendor/bin/phpunit` | 132 tests: escaping, CSRF, signed tickets, calendar files, email building, waitlist promotion, mail queue retries, notification preferences, reminders, login throttling, audit log, report figures and charts, translations and per-recipient email language | MySQL/MariaDB |
+| **End-to-end** `bash tests/e2e.sh` | 131 HTTP checks against the running app: web root isolation, demo mode off by default, CSRF, uploads, access control, approvals, check-in, password reset, sessions, brute force, error pages, form error marking | Apache + MySQL |
 
 ### First time
 
@@ -270,7 +275,7 @@ myevent/
 | `include/i18n.php`, `lang/ms.php`, `public/lang.php` | Translations: `__()` / `t()` / `_n()` / `ldate()`, the Malay dictionary, the EN/BM switch |
 | `public/assets/css/app.css` | Design system: tokens, layout shell and components |
 | `public/assets/css/public.css` | Public pages: hero, event cards, event detail, sign-in |
-| `public/assets/js/app.js` | Mobile menu, confirm dialogs, image preview, chart tooltips, auto-submit filters |
+| `public/assets/js/app.js` | Mobile menu, table cards on phones, theme switch, confirm dialogs, image preview, chart tooltips, auto-submit filters |
 | `public/auth/`, `public/users/`, `public/admin/` | Pages. Each page sets `$page_title` / `$nav_active` and includes a layout |
 | `public/uploads/` | User uploads (script execution blocked by `public/uploads/.htaccess`) |
 | `public/health.php` | Uptime-monitor endpoint: `ok` / 200 when PHP and the database respond |
@@ -305,3 +310,7 @@ Use the components in `app.css` (`card`, `table`, `btn`, `badge`, `field`, `empt
 - Use `upload_image()` for uploads; never trust the original file name or extension.
 - A Content-Security-Policy is sent on every page. Inline `<script>` blocks need `nonce="<?= e(CSP_NONCE) ?>"`,
   and inline event handlers (`onclick="..."`) are not allowed: use `public/assets/js/app.js` or a nonce'd script.
+
+## License
+
+[MIT](LICENSE). Third-party assets loaded from CDNs (Font Awesome, Google Fonts, qrcodejs) keep their own licences.

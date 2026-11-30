@@ -2,7 +2,7 @@
     "name": "myevent/myevent",
     "description": "MyEvent - campus event management system",
     "type": "project",
-    "license": "proprietary",
+    "license": "MIT",
     "require": {
         "php": ">=8.2",
         "ext-mysqli": "*",
