@@ -342,7 +342,7 @@ function render_column_chart(array $points, string $noun, string $caption): stri
         $h = round($p['count'] / $axis['max'] * 100, 3);
         $tip = $p['label'] . ': ' . report_count_label($noun, $p['count']);
         $value = ($i === $peak || $i === $last) && $p['count'] > 0 ? '<b class="viz-value">' . $p['count'] . '</b>' : '';
-        $cols .= '<div class="viz-col" tabindex="0" data-tip="' . e($tip) . '" aria-label="' . e($tip) . '">'
+        $cols .= '<div class="viz-col" role="img" tabindex="0" data-tip="' . e($tip) . '" aria-label="' . e($tip) . '">'
                . '<span class="viz-bar" style="height:' . $h . '%">' . $value . '</span></div>';
         $short = substr($p['label'], 0, 3) . (str_starts_with($p['label'], 'Jan') || $i === 0 ? ' ’' . substr($p['label'], -2) : '');
         $labels .= '<span' . ($i % $every ? ' class="is-skipped"' : '') . '>' . e($short) . '</span>';

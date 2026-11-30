@@ -16,9 +16,16 @@
     var body = document.body;
     var toggle = document.querySelector('[data-nav-toggle]');
     function setNav(open) {
+        var wasOpen = body.classList.contains('nav-open');
         body.classList.toggle('nav-open', open);
-        if (toggle) {
-            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!toggle) { return; }
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        var menu = document.getElementById(toggle.getAttribute('aria-controls'));
+        if (open && !wasOpen && menu) {
+            var first = menu.querySelector('a[href], button:not([disabled]), input, select');
+            if (first) { first.focus(); }
+        } else if (!open && wasOpen && menu && menu.contains(document.activeElement)) {
+            toggle.focus(); // keyboard users land back on the menu button
         }
     }
     if (toggle) {
@@ -30,7 +37,7 @@
         el.addEventListener('click', function () { setNav(false); });
     });
     document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') { setNav(false); }
+        if (e.key === 'Escape' && body.classList.contains('nav-open')) { setNav(false); }
     });
     // A click outside the open menu (and its button) closes it; the app layout's scrim does the same.
     document.addEventListener('click', function (e) {

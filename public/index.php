@@ -43,7 +43,7 @@ include ROOT_PATH . '/include/layout/public_start.php';
 
         <?php if ($next): $ts = strtotime($next['event_date']); ?>
           <div class="hero-board">
-            <a class="ticket" href="event_detail.php?id=<?= (int) $next['event_id'] ?>" aria-label="<?= t('Next up: {name}', ['name' => $next['event_name']]) ?>">
+            <a class="ticket" href="event_detail.php?id=<?= (int) $next['event_id'] ?>">
                 <div class="ticket-stub" aria-hidden="true">
                     <span class="ticket-weekday"><?= e(ldate('l', $ts)) ?></span>
                     <span class="ticket-day"><?= date('j', $ts) ?></span>

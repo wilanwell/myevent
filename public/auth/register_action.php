@@ -22,31 +22,31 @@ $_SESSION['old_input'] = compact('category', 'name', 'email', 'phone', 'organiza
 
 $errors = [];
 if ($name === '' || mb_strlen($name) > 255) {
-    $errors[] = __('Please enter your full name.');
+    $errors['name'] = __('Please enter your full name.');
 }
 if (!in_array($category, $allowedCategories, true)) {
-    $errors[] = __('Please choose a valid category.');
+    $errors['category'] = __('Please choose a valid category.');
 }
 if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 255) {
-    $errors[] = __('Please enter a valid email address.');
+    $errors['email'] = __('Please enter a valid email address.');
 }
 if ($phone !== '' && !preg_match('/^[0-9+\- ]{7,20}$/', $phone)) {
-    $errors[] = __('Please enter a valid phone number.');
+    $errors['phone'] = __('Please enter a valid phone number.');
 }
 if ($organization === '' || mb_strlen($organization) > 255) {
-    $errors[] = __('Please enter your organisation or faculty.');
+    $errors['organization'] = __('Please enter your organisation or faculty.');
 }
 if (strlen($password) < 8 || !preg_match('/[A-Za-z]/', $password) || !preg_match('/\d/', $password)) {
-    $errors[] = __('Password must be at least 8 characters and include a letter and a number.');
+    $errors['password'] = __('Password must be at least 8 characters and include a letter and a number.');
 }
 if (!$interests) {
-    $errors[] = __('Please choose at least one kind of event you are interested in.');
+    $errors['event'] = __('Please choose at least one kind of event you are interested in.');
 }
 
 if ($errors) {
-    foreach ($errors as $msg) {
-        flash('error', $msg);
-    }
+    // One summary at the top; each message is shown under its own field.
+    $_SESSION['register_errors'] = $errors;
+    flash('error', __('Please fix the highlighted fields and try again.'));
     redirect('auth/register.php');
 }
 

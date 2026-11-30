@@ -50,7 +50,7 @@ include ROOT_PATH . '/include/layout/public_start.php';
         <a class="back-link" href="browse_events.php"><i class="fa-solid fa-arrow-left"></i> <?= t('All events') ?></a>
     </div>
     <header class="detail-head">
-        <img class="detail-poster" src="<?= e(poster_url($event['poster_path'])) ?>" alt="<?= t('Poster for {name}', ['name' => $event['event_name']]) ?>">
+        <img class="detail-poster" src="<?= e(poster_url($event['poster_path'])) ?>" alt="<?= str_ends_with(poster_url($event['poster_path']), 'event-placeholder.svg') ? '' : t('Poster for {name}', ['name' => $event['event_name']]) ?>">
 
         <div class="badge-row">
             <span class="badge badge-brand no-dot"><?= e($event['category'] ?? __('General')) ?></span>

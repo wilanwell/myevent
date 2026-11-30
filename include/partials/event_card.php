@@ -20,7 +20,7 @@ $__full   = (int) $ev['max_participants'] > 0 && (int) $ev['taken'] >= (int) $ev
     </div>
     <div class="event-card-body">
         <span class="badge badge-brand no-dot badge-start"><?= e($ev['categoryName'] ?? __('General')) ?></span>
-        <h3 class="event-card-title"><a href="<?= e(BASE_URL) ?>event_detail.php?id=<?= (int) $ev['event_id'] ?>"><?= e($ev['event_name']) ?></a></h3>
+        <<?= $__h = $card_heading ?? 'h3' ?> class="event-card-title"><a href="<?= e(BASE_URL) ?>event_detail.php?id=<?= (int) $ev['event_id'] ?>"><?= e($ev['event_name']) ?></a></<?= $__h ?>>
         <div class="event-card-meta">
             <span><i class="fa-regular fa-clock" aria-hidden="true"></i> <?= e(ldate('D, j M', $ev['event_date'])) ?>, <?= e(ldate('g:i A', $ev['event_time'])) ?></span>
             <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <?= e($ev['venue']) ?> (<?= e(status_label($ev['mode'])) ?>)</span>

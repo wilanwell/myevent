@@ -9,6 +9,6 @@
         </span>
     </div>
 </footer>
-<script src="<?= e(BASE_URL) ?>assets/js/app.js?v=13" defer></script>
+<script src="<?= e(BASE_URL) ?>assets/js/app.js?v=14" defer></script>
 </body>
 </html>

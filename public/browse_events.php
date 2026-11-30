@@ -65,7 +65,7 @@ include ROOT_PATH . '/include/layout/public_start.php';
                 echo e($__summary);
             ?></p>
         </div>
-        <form class="toolbar toolbar-end" method="GET" role="search">
+        <form class="toolbar toolbar-end" method="GET" role="search" aria-label="<?= t('Filter this list') ?>">
             <?php if ($category): ?><input type="hidden" name="category" value="<?= $category ?>"><?php endif; ?>
             <label class="search-box">
                 <span class="sr-only"><?= t('Search events') ?></span>
@@ -90,13 +90,13 @@ include ROOT_PATH . '/include/layout/public_start.php';
 
     <?php if ($events): ?>
         <div class="event-grid">
-            <?php foreach ($events as $ev) { include ROOT_PATH . '/include/partials/event_card.php'; } ?>
+            <?php $card_heading = 'h2'; foreach ($events as $ev) { include ROOT_PATH . '/include/partials/event_card.php'; } ?>
         </div>
         <?= render_pagination($p, 'events') ?>
     <?php else: ?>
         <div class="public-card empty-state">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <h3><?= t('No events match your search') ?></h3>
+            <h2><?= t('No events match your search') ?></h2>
             <p><?= t('Try another keyword or category, or include events that have closed registration.') ?></p>
             <a class="btn btn-secondary" href="browse_events.php"><?= t('Clear filters') ?></a>
         </div>

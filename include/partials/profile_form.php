@@ -22,6 +22,7 @@ $__options   = ['workshop' => __('Workshop'), 'seminar' => __('Seminar'), 'compe
                     <img class="avatar avatar-lg" id="avatarPreview" src="<?= e($__avatar ?? '') ?>" alt="<?= t('Profile photo') ?>"<?= $__avatar ? '' : ' hidden' ?>>
                     <span class="avatar avatar-lg" id="avatarPreview-placeholder" aria-hidden="true"<?= $__avatar ? ' hidden' : '' ?>><?= e(initials($user['name'])) ?></span>
                     <span class="avatar-picker-badge" aria-hidden="true"><i class="fa-solid fa-camera"></i></span>
+                    <span class="sr-only"><?= t('Change profile photo') ?></span>
                 </label>
                 <div>
                     <h2 class="card-title"><?= e($user['name']) ?></h2>

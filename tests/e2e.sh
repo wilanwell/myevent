@@ -74,6 +74,8 @@ check "error page never links back to another site" '[[ "$h" != *elsewhere.examp
 r=$(register a "QA Organiser" qa_a@example.test "$PW"); check "register organiser" '[[ "$r" == *auth/login.php ]]'
 r=$(register b '<script>alert(1)</script>Bob' qa_b@example.test "$PW"); check "register participant with HTML in name" '[[ "$r" == *auth/login.php ]]'
 r=$(register c "QA Weak" qa_weak@example.test short); check "weak password rejected" '[[ "$r" == *register.php ]]'
+h=$(curl -s -b "$(jar c)" -c "$(jar c)" "$BASE/auth/register.php")
+check "sign-up marks the field in error and links its message" '[[ "$h" == *"aria-invalid=\"true\" aria-describedby=\"err-password r-pass-hint\""* && "$h" == *"id=\"err-password\""* ]]'
 r=$(login a qa_a@example.test "$PW"); check "organiser logs in" '[[ "$r" == *users/dashboard.php ]]'
 r=$(login b qa_b@example.test "$PW"); check "participant logs in" '[[ "$r" == *users/dashboard.php ]]'
 

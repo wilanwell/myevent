@@ -70,7 +70,7 @@ include ROOT_PATH . '/include/layout/app_start.php';
 
 <section class="card">
     <div class="card-header">
-        <form class="toolbar" method="GET" role="search">
+        <form class="toolbar" method="GET" role="search" aria-label="<?= t('Filter this list') ?>">
             <label class="search-box">
                 <span class="sr-only"><?= t('Search your events') ?></span>
                 <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>

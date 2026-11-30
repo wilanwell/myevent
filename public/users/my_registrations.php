@@ -187,10 +187,10 @@ include ROOT_PATH . '/include/layout/app_start.php';
         <div class="empty-state">
             <i class="fa-solid fa-ticket"></i>
             <?php if ($show === 'past'): ?>
-                <h3><?= t('No past events yet') ?></h3>
+                <h2><?= t('No past events yet') ?></h2>
                 <p><?= t('Events you attended will be listed here.') ?></p>
             <?php else: ?>
-                <h3><?= t('You have no upcoming registrations') ?></h3>
+                <h2><?= t('You have no upcoming registrations') ?></h2>
                 <p><?= t('Browse what is happening on campus and save your spot.') ?></p>
                 <a class="btn btn-primary" href="<?= e(BASE_URL) ?>browse_events.php"><?= t('Browse events') ?></a>
             <?php endif; ?>

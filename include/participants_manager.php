@@ -194,7 +194,7 @@ include ROOT_PATH . '/include/layout/app_start.php';
 
 <section class="card">
     <div class="card-header">
-        <form class="toolbar" method="GET" role="search">
+        <form class="toolbar" method="GET" role="search" aria-label="<?= t('Filter this list') ?>">
             <input type="hidden" name="event_id" value="<?= $event_id ?>">
             <label class="search-box">
                 <span class="sr-only"><?= t('Search participants') ?></span>

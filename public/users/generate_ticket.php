@@ -36,7 +36,7 @@ $ts = strtotime($data['event_date']);
     <title><?= t('Ticket: {name}', ['name' => $data['event_name']]) ?> | <?= e(APP_NAME) ?></title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Geist:wght@400..700&amp;display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="<?= e(BASE_URL) ?>assets/css/app.css?v=20">
+    <link rel="stylesheet" href="<?= e(BASE_URL) ?>assets/css/app.css?v=21">
     <link rel="stylesheet" href="<?= e(BASE_URL) ?>assets/css/public.css?v=20">
     <style>
         body { padding: 40px 20px; }
@@ -66,7 +66,7 @@ $ts = strtotime($data['event_date']);
     </style>
 </head>
 <body class="app">
-<div class="ticket-page">
+<main class="ticket-page" id="main">
     <div class="ticket-actions">
         <a class="btn btn-ghost" href="my_registrations.php"><i class="fa-solid fa-arrow-left"></i> <?= t('My registrations') ?></a>
         <span>
@@ -104,7 +104,7 @@ $ts = strtotime($data['event_date']);
         <p class="ticket-note"><strong><?= t('Before you come:') ?></strong> <?= e($data['remarks']) ?></p>
     <?php endif; ?>
     <p class="ticket-note"><?= t('Show this ticket on your phone or printed at the entrance. The organiser scans the QR code to check you in.') ?></p>
-</div>
+</main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
         integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -113,6 +113,8 @@ $ts = strtotime($data['event_date']);
         var box = document.getElementById('qr');
         if (window.QRCode && box) {
             new QRCode(box, { text: box.getAttribute('data-qr'), width: 240, height: 240, correctLevel: QRCode.CorrectLevel.M });
+            // The box already carries the label; the drawn image itself is decorative.
+            box.querySelectorAll('img').forEach(function (img) { img.alt = ''; });
         } else if (box) {
             box.textContent = box.getAttribute('data-offline');
             box.style.fontSize = '12px';
