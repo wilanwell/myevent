@@ -1,6 +1,6 @@
 <?php
 /**
- * Bahasa Melayu.  English text (as written in the code) => terjemahan.
+ * Bahasa Melayu (Malay). English text (as written in the code) => Malay translation.
  * {placeholders} must stay exactly as they are. Check completeness with: php tools/i18n.php
  */
 return [
