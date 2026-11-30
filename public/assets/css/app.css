@@ -140,8 +140,6 @@
 :root[data-theme="dark"] .event-card-media img:not([src*="event-placeholder.svg"]),
 :root[data-theme="dark"] .detail-poster:not([src*="event-placeholder.svg"]) { filter: brightness(0.92); }
 
-/* Smooth hand-off when the user switches theme (skipped on first paint). */
-:root.theme-transition, :root.theme-transition * { transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease !important; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }

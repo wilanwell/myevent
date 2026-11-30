@@ -25,10 +25,7 @@
         get: resolve,
         set: function (theme) {
             try { localStorage.setItem(KEY, theme); } catch (e) {}
-            var root = document.documentElement;
-            root.classList.add('theme-transition');
-            apply(theme);
-            setTimeout(function () { root.classList.remove('theme-transition'); }, 250);
+            apply(theme); // instant: animating every element made the switch slow on phones
         }
     };
     if (media && media.addEventListener) {
